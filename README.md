@@ -5,7 +5,7 @@ Small and easy to use camera system for GameMaker.
 - Create a script in GameMaker.
 - Copy everything from GMCamera.gml.
 - Paste to script file.
-- Create a persistent object named `obj_camera_controller` for example, and add it to init/starting room.
+- Create an object named `obj_camera_controller` for example.
 - Add to create event:
 ```gml
 camera = new GMCamera(_game_width, _game_height); //Change to desired values.
