@@ -1,3 +1,5 @@
+
+
 /**
 * Create the camera system.
 * @param {real} _game_width Base game width.
@@ -79,8 +81,9 @@ function GMCamera(_game_width, _game_height) constructor {
 	
 	/**
 	* Update the view position at object's End Step.
+	* @param {bool} _room_boundary Set true to respect room boundaries.
 	*/
-	static update = function() {
+	static update = function(_room_bound) {
 		if !instance_exists(__cam.target) { 
 			show_debug_message($"Instance {__cam.target} does not exist!");
 			exit;
@@ -89,7 +92,9 @@ function GMCamera(_game_width, _game_height) constructor {
 		switch __cam.style {
 			case 0:
 				__cam.x = __cam.target.x - __cam.width  * 0.5;
+				__cam.x = _room_bound ? clamp(__cam.x, 0 + __cam.width * 0.5, room_width - __cam.width * 0.5) : __cam.x;
 				__cam.y = __cam.target.y - __cam.height * 0.5;
+				__cam.y = _room_bound ? clamp(__cam.y, 0 + __cam.height * 0.5, room_height - __cam.height * 0.5) : __cam.y;
 			break;
 			case 1:
 				var _currentx = camera_get_view_x(__cam.id);
@@ -97,7 +102,9 @@ function GMCamera(_game_width, _game_height) constructor {
 				var _targetx = (__cam.target.x - __cam.width  * 0.5);
 				var _targety = (__cam.target.y - __cam.height * 0.5);
 				__cam.x = lerp(_currentx, _targetx, __cam.speed);
+				__cam.x = _room_bound ? clamp(__cam.x, 0 + __cam.width * 0.5, room_width - __cam.width * 0.5) : __cam.x;
 				__cam.y = lerp(_currenty, _targety, __cam.speed);
+				__cam.y = _room_bound ? clamp(__cam.y, 0 + __cam.height * 0.5, room_height - __cam.height * 0.5) : __cam.x;
 			break;
 		}
 		__camera_set_view_pos_subpixel(__cam.id, __cam.x, __cam.y);
