@@ -83,7 +83,7 @@ function GMCamera(_game_width, _game_height) constructor {
 	* Update the view position at object's End Step.
 	* @param {bool} _room_boundary Set true to respect room boundaries.
 	*/
-	static update = function(_room_bound) {
+	static update = function(_room_bound = false) {
 		if !instance_exists(__cam.target) { 
 			show_debug_message($"Instance {__cam.target} does not exist!");
 			exit;
