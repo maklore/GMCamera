@@ -17,4 +17,4 @@ camera.enable();                                  //Hover for info.
 ```gml
 camera.update();
 ```
-- And you are set to go.
+- Add object to room, and you are set to go.
